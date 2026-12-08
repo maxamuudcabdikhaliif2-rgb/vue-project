@@ -23,7 +23,7 @@ export default {
         this.store = useUsersStore()
         this.store.fetchUsers()
     }
-}
+};
 </script>
 
 
