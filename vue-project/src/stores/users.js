@@ -1,3 +1,4 @@
+
 import { defineStore } from 'pinia'
 
 export const useUsersStore = defineStore('users', {
@@ -10,17 +11,18 @@ export const useUsersStore = defineStore('users', {
     actions: {
         async fetchUsers() {
             this.loading = true
+            this.error = null
 
             try {
                 const response = await fetch(
-                    'https://jsonplaceholder.typicode.com/users'
+                    'https://dummyjson.com/users'
                 )
 
                 if (!response.ok) {
                     throw new Error('Failed to fetch users')
                 }
 
-                this.users = await response.json()
+                this.users = (await response.json()).users
 
             } catch (error) {
                 this.error = error.message

@@ -1,21 +1,31 @@
- <script setup>
-import { ref, computed, onMounted } from 'vue'
+
+<script>
 import { useUsersStore } from '../stores/users'
 
-const store = useUsersStore()
-const search = ref('')
+export default {
+    data() {
+        return {
+            store: null,
+            search: ''
+        }
+    },
 
-onMounted(() => {
-    store.fetchUsers()
-})
+    computed: {
+        filteredUsers() {
+            return this.store.users.filter(user =>
+                user.name.toLowerCase().includes(this.search.toLowerCase()) ||
+                user.email.toLowerCase().includes(this.search.toLowerCase())
+            )
+        }
+    },
 
-const filteredUsers = computed(() => {
-    return store.users.filter(user =>
-        user.name.toLowerCase().includes(search.value.toLowerCase()) ||
-        user.email.toLowerCase().includes(search.value.toLowerCase())
-    )
-})
+    mounted() {
+        this.store = useUsersStore()
+        this.store.fetchUsers()
+    }
+}
 </script>
+
 
 <template>
     <div class="container">

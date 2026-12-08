@@ -1,21 +1,32 @@
- <script setup>
-import { computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+
+<script>
 import { useUsersStore } from '../stores/users'
 
-const route = useRoute()
-const store = useUsersStore()
+export default {
+    data() {
+        return {
+            store: null
+        }
+    },
 
-onMounted(() => {
-    if (!store.users.length) {
-        store.fetchUsers()
+    computed: {
+        user() {
+            return this.store?.users.find(
+                u => u.id === Number(this.$route.params.id)
+            )
+        }
+    },
+
+    created() {
+        this.store = useUsersStore()
+
+        if (!this.store.users.length) {
+            this.store.fetchUsers()
+        }
     }
-})
-
-const user = computed(() =>
-    store.users.find(u => u.id === Number(route.params.id))
-)
+}
 </script>
+
 
 <template>
     <div class="container">
